@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerGames</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: #101020;
+  border-bottom: 2px solid #8b2cff;
+}
+
+header h1 {
+  color: #a855ff;
+  font-size: 32px;
+  text-shadow: 0 0 15px #8b2cff;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+main {
+  padding: 25px 15px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: #00e5ff;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #8b2cff;
+  background: #17172a;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.jogo {
+  background: #151525;
+  border: 1px solid #393958;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+}
+
+.jogo h3 {
+  color: #b66cff;
+  margin-bottom: 10px;
+}
+
+.jogo button {
+  background: #8b2cff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ POWERGAMES</h1>
+  <p>Seu universo gamer começa aqui</p>
+</header>
+
+<main>
+  <h2>🎮 Biblioteca de jogos</h2>
+
+  <input
+    type="text"
+    id="pesquisa"
+    placeholder="Pesquisar jogos..."
+    oninput="buscarJogos()"
+  >
+
+  <div id="lista">
+    <div class="jogo">
+      <h3>Minecraft</h3>
+      <p>Aventura, criatividade e sobrevivência.</p>
+      <button onclick="alert('Em breve!')">Jogar</button>
+    </div>
+
+    <div class="jogo">
+      <h3>Subway Surfers</h3>
+      <p>Corra e desvie dos obstáculos.</p>
+      <button onclick="alert('Em breve!')">Jogar</button>
+    </div>
+
+    <div class="jogo">
+      <h3>Jogo da Memória</h3>
+      <p>Teste sua memória e concentração.</p>
+      <button onclick="alert('Em breve!')">Jogar</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 PowerGames - Todos os direitos reservados
+</footer>
+
+<script>
+function buscarJogos() {
+  const pesquisa = document
+    .getElementById("pesquisa")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".jogo").forEach(jogo => {
+    jogo.style.display =
+      jogo.innerText.toLowerCase().includes(pesquisa)
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
